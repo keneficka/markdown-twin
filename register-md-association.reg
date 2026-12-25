@@ -1,0 +1,30 @@
+Windows Registry Editor Version 5.00
+
+; Register Markdown Twin as handler for .md and .markdown files
+[HKEY_CURRENT_USER\Software\Classes\.md]
+@="MarkdownTwin.Document"
+"Content Type"="text/markdown"
+"PerceivedType"="text"
+
+[HKEY_CURRENT_USER\Software\Classes\.md\OpenWithProgids]
+"MarkdownTwin.Document"=""
+
+[HKEY_CURRENT_USER\Software\Classes\.markdown]
+@="MarkdownTwin.Document"
+"Content Type"="text/markdown"
+"PerceivedType"="text"
+
+[HKEY_CURRENT_USER\Software\Classes\.markdown\OpenWithProgids]
+"MarkdownTwin.Document"=""
+
+[HKEY_CURRENT_USER\Software\Classes\MarkdownTwin.Document]
+@="Markdown Document"
+
+[HKEY_CURRENT_USER\Software\Classes\MarkdownTwin.Document\shell]
+@="open"
+
+[HKEY_CURRENT_USER\Software\Classes\MarkdownTwin.Document\shell\open]
+@="Open with Markdown Twin"
+
+[HKEY_CURRENT_USER\Software\Classes\MarkdownTwin.Document\shell\open\command]
+@="\"C:\\Users\\grumw\\AppData\\Local\\Programs\\MarkdownTwin\\MarkdownTwin.exe\" \"%1\""

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Markdown Twin</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-dark">
+  <div class="app-container">
+    <!-- Top Global App Bar -->
+    <header class="app-header">
+      <div class="header-left">
+        <div class="app-brand">
+          <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="7 15 10 12 7 9"></polyline>
+            <line x1="13" y1="15" x2="17" y2="15"></line>
+          </svg>
+          <span class="brand-title">Markdown Twin</span>
+        </div>
+
+        <div class="file-info-badge" id="fileInfoBadge">
+          <span class="file-name" id="fileNameDisplay">Untitled.md</span>
+          <span class="dirty-indicator" id="dirtyIndicator" title="Unsaved changes">*</span>
+        </div>
+      </div>
+
+      <div class="header-center">
+        <!-- Quick File Operations -->
+        <button class="nav-btn" id="btnNew" title="New Document (Ctrl+N)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+          <span>New</span>
+        </button>
+        <button class="nav-btn" id="btnOpen" title="Open Document (Ctrl+O)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+          <span>Open</span>
+        </button>
+        <button class="nav-btn btn-primary" id="btnSave" title="Save Document (Ctrl+S)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+          <span>Save</span>
+        </button>
+        <button class="nav-btn" id="btnSaveAs" title="Save As (Ctrl+Shift+S)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><path d="M12 3v5"></path></svg>
+          <span>Save As</span>
+        </button>
+        <button class="nav-btn" id="btnExportHtml" title="Export as clean HTML page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+          <span>Export HTML</span>
+        </button>
+      </div>
+
+      <div class="header-right">
+        <!-- View Layout Controls -->
+        <div class="view-switch-group">
+          <button class="view-btn active" id="viewSplit" title="Split View (Both Editors)">Split</button>
+          <button class="view-btn" id="viewMdOnly" title="Markdown Editor Only">MD</button>
+          <button class="view-btn" id="viewRichOnly" title="Rich Text Editor Only">Rich</button>
+        </div>
+
+        <button class="nav-btn icon-only active" id="btnSyncScroll" title="Toggle Synchronized Scrolling (Currently ON)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="7 23 3 19 7 15"></polyline><polyline points="17 1 21 5 17 9"></polyline><path d="M3 19h18"></path><path d="M21 5H3"></path></svg>
+        </button>
+
+        <button class="nav-btn icon-only" id="btnThemeToggle" title="Toggle Light/Dark Theme">
+          <svg id="themeIconSun" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+
+        <button class="nav-btn icon-only" id="btnRegisterOpenWith" title="Register 'Open with' in Windows for .md files">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+        </button>
+
+        <button class="nav-btn icon-only" id="btnShortcutsHelp" title="Keyboard Shortcuts & Help">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Editors Workspace (Side by Side) -->
+    <main class="workspace" id="workspace">
+      <!-- LEFT PANE: MARKDOWN SOURCE EDITOR -->
+      <section class="editor-pane" id="markdownPane">
+        <div class="pane-header">
+          <div class="pane-badge">
+            <span class="badge-dot md-dot"></span>
+            <span class="badge-text">MARKDOWN SOURCE</span>
+          </div>
+
+          <!-- Markdown Specific Toolbar -->
+          <div class="editor-toolbar" id="mdToolbar">
+            <div class="toolbar-group">
+              <button class="tb-btn" id="mdH1" title="Heading 1 (# )"><b>H1</b></button>
+              <button class="tb-btn" id="mdH2" title="Heading 2 (## )"><b>H2</b></button>
+              <button class="tb-btn" id="mdH3" title="Heading 3 (### )"><b>H3</b></button>
+            </div>
+            <div class="toolbar-sep"></div>
+            <div class="toolbar-group">
+              <button class="tb-btn" id="mdBold" title="Bold (**text**)"><b>B</b></button>
+              <button class="tb-btn" id="mdItalic" title="Italic (*text*)"><i>I</i></button>
+              <button class="tb-btn" id="mdStrike" title="Strikethrough (~~text~~)"><s>S</s></button>
+              <button class="tb-btn" id="mdCode" title="Inline Code (`code`)">&lt;/&gt;</button>
+            </div>
+            <div class="toolbar-sep"></div>
+            <div class="toolbar-group">
+              <button class="tb-btn" id="mdBulletList" title="Bullet List (- item)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+              </button>
+              <button class="tb-btn" id="mdNumberList" title="Numbered List (1. item)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="10" y1="6" x2="21" y2="6"></line><line x1="10" y1="12" x2="21" y2="12"></line><line x1="10" y1="18" x2="21" y2="18"></line><path d="M4 6h1v4"></path><path d="M4 10h2"></path><path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"></path></svg>
+              </button>
+              <button class="tb-btn" id="mdTaskList" title="Task List (- [ ] todo)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+              </button>
+            </div>
+            <div class="toolbar-sep"></div>
+            <div class="toolbar-group">
+              <button class="tb-btn" id="mdQuote" title="Blockquote (> quote)">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg>
+              </button>
+              <button class="tb-btn" id="mdCodeBlock" title="Code Block (```)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+              </button>
+              <button class="tb-btn" id="mdTable" title="Insert Markdown Table">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="3" y1="15" x2="21" y2="15"></line><line x1="9" y1="3" x2="9" y2="21"></line><line x1="15" y1="3" x2="15" y2="21"></line></svg>
+              </button>
+            </div>
+            <div class="toolbar-sep"></div>
+            <div class="toolbar-group">
+              <button class="tb-btn" id="mdLink" title="Insert Link [text](url)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+              </button>
+              <button class="tb-btn" id="mdImage" title="Insert Image ![alt](url)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+              </button>
+              <button class="tb-btn" id="mdHr" title="Horizontal Divider (---)">&mdash;</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="editor-content-wrap">
+          <div class="line-numbers" id="mdLineNumbers">1</div>
+          <textarea class="code-editor" id="mdEditor" spellcheck="false" placeholder="Type Markdown here..."></textarea>
+        </div>
+      </section>
+
+      <!-- DRAGGABLE DIVIDER -->
+      <div class="resizer" id="dragResizer" title="Drag to resize panes"></div>
+
+      <!-- RIGHT PANE: RICH TEXT WYSIWYG EDITOR -->
+      <section class="editor-pane" id="richPane">
+        <div class="pane-header">
+          <div class="pane-badge">
+            <span class="badge-dot rich-dot"></span>
+            <span class="badge-text">RICH TEXT EDITOR</span>
+          </div>
+
+          <!-- Rich Text Standard Toolbar -->
+          <div class="editor-toolbar" id="richToolbar">
+            <div class="toolbar-group">
+              <select class="tb-select" id="richFormatBlock" title="Heading or Paragraph Style">
+                <option value="p">Paragraph</option>
+                <option value="h1">Heading 1</option>
+                <option value="h2">Heading 2</option>
+                <option value="h3">Heading 3</option>
+                <option value="h4">Heading 4</option>
+              </select>
+            </div>
+            <div class="toolbar-sep"></div>
+            <div class="toolbar-group">
+              <button class="tb-btn" id="richBold" title="Bold (Ctrl+B)"><b>B</b></button>
+              <button class="tb-btn" id="richItalic" title="Italic (Ctrl+I)"><i>I</i></button>
+              <button class="tb-btn" id="richUnderline" title="Underline (Ctrl+U)"><u>U</u></button>
+              <button class="tb-btn" id="richStrike" title="Strikethrough"><s>S</s></button>
+              <button class="tb-btn" id="richCode" title="Inline Code">&lt;/&gt;</button>
+            </div>
+            <div class="toolbar-sep"></div>
+            <div class="toolbar-group">
+              <button class="tb-btn" id="richBulletList" title="Bulleted List">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+              </button>
+              <button class="tb-btn" id="richNumberList" title="Numbered List">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="10" y1="6" x2="21" y2="6"></line><line x1="10" y1="12" x2="21" y2="12"></line><line x1="10" y1="18" x2="21" y2="18"></line><path d="M4 6h1v4"></path><path d="M4 10h2"></path><path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"></path></svg>
+              </button>
+              <button class="tb-btn" id="richTaskList" title="Task / Checklist">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+              </button>
+            </div>
+            <div class="toolbar-sep"></div>
+            <div class="toolbar-group">
+              <button class="tb-btn" id="richQuote" title="Blockquote">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg>
+              </button>
+              <button class="tb-btn" id="richCodeBlock" title="Code Block">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+              </button>
+              <button class="tb-btn" id="richTable" title="Insert Table">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="3" y1="15" x2="21" y2="15"></line><line x1="9" y1="3" x2="9" y2="21"></line><line x1="15" y1="3" x2="15" y2="21"></line></svg>
+              </button>
+            </div>
+            <div class="toolbar-sep"></div>
+            <div class="toolbar-group">
+              <button class="tb-btn" id="richLink" title="Insert Link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+              </button>
+              <button class="tb-btn" id="richImage" title="Insert Image">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+              </button>
+              <button class="tb-btn" id="richHr" title="Horizontal Divider">&mdash;</button>
+              <button class="tb-btn" id="richClearFormat" title="Clear Formatting">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h16v3"></path><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line><line x1="18" y1="15" x2="22" y2="19"></line><line x1="22" y1="15" x2="18" y2="19"></line></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="editor-content-wrap rich-wrap" id="richScrollContainer">
+          <div class="rich-editor" id="richEditor" contenteditable="true" spellcheck="true" placeholder="Start writing rich text here..."></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Status Bar -->
+    <footer class="app-statusbar">
+      <div class="status-left">
+        <span class="status-badge" id="syncStatus">
+          <span class="status-indicator live"></span> Two-Way Sync Active
+        </span>
+        <span class="status-sep">|</span>
+        <span class="status-msg" id="statusMessage">Ready</span>
+      </div>
+
+      <div class="status-right">
+        <span class="status-stat" id="statWords">0 words</span>
+        <span class="status-sep">|</span>
+        <span class="status-stat" id="statChars">0 chars</span>
+        <span class="status-sep">|</span>
+        <span class="status-stat" id="statLines">1 lines</span>
+        <span class="status-sep">|</span>
+        <span class="status-stat" id="statCursor">Ln 1, Col 1</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Reusable Modal Dialog for Links / Images / Tables -->
+  <div class="modal-overlay hidden" id="modalOverlay">
+    <div class="modal-card" id="modalCard">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalTitle">Insert Link</h3>
+        <button class="modal-close" id="modalClose">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody">
+        <!-- Dynamic Form Fields -->
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="modalCancel">Cancel</button>
+        <button class="btn btn-primary" id="modalSubmit">Insert</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Keyboard Shortcuts & Help Modal -->
+  <div class="modal-overlay hidden" id="shortcutsModal">
+    <div class="modal-card shortcuts-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Keyboard Shortcuts & Features</h3>
+        <button class="modal-close" id="shortcutsClose">&times;</button>
+      </div>
+      <div class="modal-body">
+        <table class="shortcuts-table">
+          <thead>
+            <tr><th>Shortcut</th><th>Action</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><kbd>Ctrl</kbd> + <kbd>S</kbd></td><td>Save Document</td></tr>
+            <tr><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd></td><td>Save Document As</td></tr>
+            <tr><td><kbd>Ctrl</kbd> + <kbd>O</kbd></td><td>Open File</td></tr>
+            <tr><td><kbd>Ctrl</kbd> + <kbd>N</kbd></td><td>New Document</td></tr>
+            <tr><td><kbd>Ctrl</kbd> + <kbd>B</kbd></td><td>Bold Selection</td></tr>
+            <tr><td><kbd>Ctrl</kbd> + <kbd>I</kbd></td><td>Italic Selection</td></tr>
+            <tr><td><kbd>Ctrl</kbd> + <kbd>U</kbd></td><td>Underline (Rich Text)</td></tr>
+            <tr><td><kbd>Ctrl</kbd> + <kbd>Z</kbd></td><td>Undo</td></tr>
+            <tr><td><kbd>Ctrl</kbd> + <kbd>Y</kbd></td><td>Redo</td></tr>
+            <tr><td><kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd></td><td>Indent / Unindent in Markdown</td></tr>
+          </tbody>
+        </table>
+        <div class="help-features">
+          <h4>Key Features:</h4>
+          <ul>
+            <li><b>Two-way Sync:</b> Changes in Markdown update Rich Text instantly; changes in Rich Text update Markdown in real time.</li>
+            <li><b>Dual Toolbars:</b> Traditional rich text buttons on top of each pane tailored to Markdown syntax and Rich Text formatting.</li>
+            <li><b>Task Checklists:</b> Interactive checkboxes in the Rich Text editor toggle <code>[x]</code> and <code>[ ]</code> in Markdown.</li>
+            <li><b>Windows File Association:</b> Use the top header button to register Markdown Twin as the default "Open with" handler for <code>.md</code> files.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" id="shortcutsOk">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="vendor/marked.min.js"></script>
+  <script src="vendor/turndown.js"></script>
+  <script src="vendor/turndown-plugin-gfm.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
